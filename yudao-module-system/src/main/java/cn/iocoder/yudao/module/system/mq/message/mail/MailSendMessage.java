@@ -1,9 +1,9 @@
 package cn.iocoder.yudao.module.system.mq.message.mail;
 
-import lombok.Data;
-
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
+import lombok.Data;
+import lombok.experimental.Accessors;
 
 /**
  * 邮箱发送消息
@@ -11,6 +11,7 @@ import jakarta.validation.constraints.NotNull;
  * @author 芋道源码
  */
 @Data
+@Accessors(chain = true)
 public class MailSendMessage {
 
     /**

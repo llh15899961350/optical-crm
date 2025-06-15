@@ -1,8 +1,8 @@
 package cn.iocoder.yudao.module.system.framework.sms.core.client.dto;
 
-import lombok.Data;
-
 import java.time.LocalDateTime;
+import lombok.Data;
+import lombok.experimental.Accessors;
 
 /**
  * 消息接收 Response DTO
@@ -10,6 +10,7 @@ import java.time.LocalDateTime;
  * @author 芋道源码
  */
 @Data
+@Accessors(chain = true)
 public class SmsReceiveRespDTO {
 
     /**

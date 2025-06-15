@@ -1,6 +1,7 @@
 package cn.iocoder.yudao.framework.websocket.core.sender.rocketmq;
 
 import lombok.Data;
+import lombok.experimental.Accessors;
 
 /**
  * RocketMQ 广播 WebSocket 的消息
@@ -8,6 +9,7 @@ import lombok.Data;
  * @author 芋道源码
  */
 @Data
+@Accessors(chain = true)
 public class RocketMQWebSocketMessage {
 
     /**

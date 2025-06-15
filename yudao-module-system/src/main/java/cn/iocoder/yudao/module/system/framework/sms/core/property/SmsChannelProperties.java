@@ -1,11 +1,11 @@
 package cn.iocoder.yudao.module.system.framework.sms.core.property;
 
-import cn.iocoder.yudao.module.system.framework.sms.core.enums.SmsChannelEnum;
-import lombok.Data;
 import org.springframework.validation.annotation.Validated;
-
+import cn.iocoder.yudao.module.system.framework.sms.core.enums.SmsChannelEnum;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
+import lombok.Data;
+import lombok.experimental.Accessors;
 
 /**
  * 短信渠道配置类
@@ -14,6 +14,7 @@ import jakarta.validation.constraints.NotNull;
  * @since 2021/1/25 17:01
  */
 @Data
+@Accessors(chain = true)
 @Validated
 public class SmsChannelProperties {
 

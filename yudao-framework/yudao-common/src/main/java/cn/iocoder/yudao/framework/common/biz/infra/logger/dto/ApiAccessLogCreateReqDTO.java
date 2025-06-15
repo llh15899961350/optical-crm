@@ -1,9 +1,9 @@
 package cn.iocoder.yudao.framework.common.biz.infra.logger.dto;
 
+import java.time.LocalDateTime;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
-
-import java.time.LocalDateTime;
+import lombok.experimental.Accessors;
 
 /**
  * API 访问日志
@@ -11,6 +11,7 @@ import java.time.LocalDateTime;
  * @author 芋道源码
  */
 @Data
+@Accessors(chain = true)
 public class ApiAccessLogCreateReqDTO {
 
     /**

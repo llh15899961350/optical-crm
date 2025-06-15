@@ -1,22 +1,25 @@
 package cn.iocoder.yudao.module.infra.controller.admin.codegen.vo.table;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import cn.hutool.core.util.ObjectUtil;
 import cn.iocoder.yudao.module.infra.enums.codegen.CodegenSceneEnum;
 import cn.iocoder.yudao.module.infra.enums.codegen.CodegenTemplateTypeEnum;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
+import lombok.experimental.Accessors;
 
 @Schema(description = "管理后台 - 代码生成表定义创建/修改 Response VO")
 @Data
+@Accessors(chain = true)
 public class CodegenTableSaveReqVO {
 
     @Schema(description = "编号", requiredMode = Schema.RequiredMode.REQUIRED, example = "1")
     private Long id;
 
-    @Schema(description = "生成场景，参见 CodegenSceneEnum 枚举", requiredMode = Schema.RequiredMode.REQUIRED, example = "1")
+    @Schema(description = "生成场景，参见 CodegenSceneEnum 枚举",
+            requiredMode = Schema.RequiredMode.REQUIRED, example = "1")
     @NotNull(message = "导入类型不能为空")
     private Integer scene;
 
@@ -39,7 +42,8 @@ public class CodegenTableSaveReqVO {
     @NotNull(message = "业务名不能为空")
     private String businessName;
 
-    @Schema(description = "类名称", requiredMode = Schema.RequiredMode.REQUIRED, example = "CodegenTable")
+    @Schema(description = "类名称", requiredMode = Schema.RequiredMode.REQUIRED,
+            example = "CodegenTable")
     @NotNull(message = "类名称不能为空")
     private String className;
 
@@ -51,11 +55,13 @@ public class CodegenTableSaveReqVO {
     @NotNull(message = "作者不能为空")
     private String author;
 
-    @Schema(description = "模板类型，参见 CodegenTemplateTypeEnum 枚举", requiredMode = Schema.RequiredMode.REQUIRED, example = "1")
+    @Schema(description = "模板类型，参见 CodegenTemplateTypeEnum 枚举",
+            requiredMode = Schema.RequiredMode.REQUIRED, example = "1")
     @NotNull(message = "模板类型不能为空")
     private Integer templateType;
 
-    @Schema(description = "前端类型，参见 CodegenFrontTypeEnum 枚举", requiredMode = Schema.RequiredMode.REQUIRED, example = "20")
+    @Schema(description = "前端类型，参见 CodegenFrontTypeEnum 枚举",
+            requiredMode = Schema.RequiredMode.REQUIRED, example = "20")
     @NotNull(message = "前端类型不能为空")
     private Integer frontType;
 

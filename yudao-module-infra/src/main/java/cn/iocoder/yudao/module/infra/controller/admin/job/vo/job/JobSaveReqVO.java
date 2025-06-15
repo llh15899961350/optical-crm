@@ -4,9 +4,11 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
+import lombok.experimental.Accessors;
 
 @Schema(description = "管理后台 - 定时任务创建/修改 Request VO")
 @Data
+@Accessors(chain = true)
 public class JobSaveReqVO {
 
     @Schema(description = "任务编号", example = "1024")
@@ -16,14 +18,16 @@ public class JobSaveReqVO {
     @NotEmpty(message = "任务名称不能为空")
     private String name;
 
-    @Schema(description = "处理器的名字", requiredMode = Schema.RequiredMode.REQUIRED, example = "sysUserSessionTimeoutJob")
+    @Schema(description = "处理器的名字", requiredMode = Schema.RequiredMode.REQUIRED,
+            example = "sysUserSessionTimeoutJob")
     @NotEmpty(message = "处理器的名字不能为空")
     private String handlerName;
 
     @Schema(description = "处理器的参数", example = "yudao")
     private String handlerParam;
 
-    @Schema(description = "CRON 表达式", requiredMode = Schema.RequiredMode.REQUIRED, example = "0/10 * * * * ? *")
+    @Schema(description = "CRON 表达式", requiredMode = Schema.RequiredMode.REQUIRED,
+            example = "0/10 * * * * ? *")
     @NotEmpty(message = "CRON 表达式不能为空")
     private String cronExpression;
 

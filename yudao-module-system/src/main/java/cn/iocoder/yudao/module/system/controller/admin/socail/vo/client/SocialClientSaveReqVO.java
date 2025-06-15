@@ -1,20 +1,21 @@
 package cn.iocoder.yudao.module.system.controller.admin.socail.vo.client;
 
+import java.util.Objects;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import cn.hutool.core.util.StrUtil;
 import cn.iocoder.yudao.framework.common.enums.CommonStatusEnum;
 import cn.iocoder.yudao.framework.common.enums.UserTypeEnum;
 import cn.iocoder.yudao.framework.common.validation.InEnum;
 import cn.iocoder.yudao.module.system.enums.social.SocialTypeEnum;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
-
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotNull;
-import java.util.Objects;
+import lombok.Data;
+import lombok.experimental.Accessors;
 
 @Schema(description = "管理后台 - 社交客户端创建/修改 Request VO")
 @Data
+@Accessors(chain = true)
 public class SocialClientSaveReqVO {
 
     @Schema(description = "编号", example = "27162")
@@ -34,7 +35,8 @@ public class SocialClientSaveReqVO {
     @InEnum(UserTypeEnum.class)
     private Integer userType;
 
-    @Schema(description = "客户端编号", requiredMode = Schema.RequiredMode.REQUIRED, example = "wwd411c69a39ad2e54")
+    @Schema(description = "客户端编号", requiredMode = Schema.RequiredMode.REQUIRED,
+            example = "wwd411c69a39ad2e54")
     @NotNull(message = "客户端编号不能为空")
     private String clientId;
 
@@ -42,7 +44,8 @@ public class SocialClientSaveReqVO {
     @NotNull(message = "客户端密钥不能为空")
     private String clientSecret;
 
-    @Schema(description = "授权方的网页应用编号", requiredMode = Schema.RequiredMode.REQUIRED, example = "2000045")
+    @Schema(description = "授权方的网页应用编号", requiredMode = Schema.RequiredMode.REQUIRED,
+            example = "2000045")
     private String agentId;
 
     @Schema(description = "状态", requiredMode = Schema.RequiredMode.REQUIRED, example = "1")

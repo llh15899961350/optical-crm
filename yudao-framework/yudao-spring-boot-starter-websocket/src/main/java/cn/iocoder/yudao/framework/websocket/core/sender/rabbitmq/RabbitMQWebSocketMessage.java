@@ -1,8 +1,8 @@
 package cn.iocoder.yudao.framework.websocket.core.sender.rabbitmq;
 
-import lombok.Data;
-
 import java.io.Serializable;
+import lombok.Data;
+import lombok.experimental.Accessors;
 
 /**
  * RabbitMQ 广播 WebSocket 的消息
@@ -10,6 +10,7 @@ import java.io.Serializable;
  * @author 芋道源码
  */
 @Data
+@Accessors(chain = true)
 public class RabbitMQWebSocketMessage implements Serializable {
 
     /**

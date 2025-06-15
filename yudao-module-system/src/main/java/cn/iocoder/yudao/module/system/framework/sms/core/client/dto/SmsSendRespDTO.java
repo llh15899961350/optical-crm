@@ -1,6 +1,7 @@
 package cn.iocoder.yudao.module.system.framework.sms.core.client.dto;
 
 import lombok.Data;
+import lombok.experimental.Accessors;
 
 /**
  * 短信发送 Response DTO
@@ -8,6 +9,7 @@ import lombok.Data;
  * @author 芋道源码
  */
 @Data
+@Accessors(chain = true)
 public class SmsSendRespDTO {
 
     /**

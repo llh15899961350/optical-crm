@@ -1,6 +1,7 @@
 package cn.iocoder.yudao.module.system.api.social.dto;
 
 import lombok.Data;
+import lombok.experimental.Accessors;
 
 
 /**
@@ -9,6 +10,7 @@ import lombok.Data;
  * @author HUIHUI
  */
 @Data
+@Accessors(chain = true)
 public class SocialWxaSubscribeTemplateRespDTO {
 
     /**
@@ -34,8 +36,7 @@ public class SocialWxaSubscribeTemplateRespDTO {
     /**
      * 模版类型
      *
-     * 2：为一次性订阅
-     * 3：为长期订阅
+     * 2：为一次性订阅 3：为长期订阅
      */
     private Integer type;
 

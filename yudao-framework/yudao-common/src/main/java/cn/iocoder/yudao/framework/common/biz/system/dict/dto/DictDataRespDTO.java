@@ -2,6 +2,7 @@ package cn.iocoder.yudao.framework.common.biz.system.dict.dto;
 
 import cn.iocoder.yudao.framework.common.enums.CommonStatusEnum;
 import lombok.Data;
+import lombok.experimental.Accessors;
 
 /**
  * 字典数据 Response DTO
@@ -9,6 +10,7 @@ import lombok.Data;
  * @author 芋道源码
  */
 @Data
+@Accessors(chain = true)
 public class DictDataRespDTO {
 
     /**

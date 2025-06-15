@@ -1,9 +1,9 @@
 package cn.iocoder.yudao.framework.common.biz.system.permission.dto;
 
-import lombok.Data;
-
 import java.util.HashSet;
 import java.util.Set;
+import lombok.Data;
+import lombok.experimental.Accessors;
 
 /**
  * 部门的数据权限 Response DTO
@@ -11,6 +11,7 @@ import java.util.Set;
  * @author 芋道源码
  */
 @Data
+@Accessors(chain = true)
 public class DeptDataPermissionRespDTO {
 
     /**

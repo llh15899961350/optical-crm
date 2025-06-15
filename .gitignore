@@ -47,8 +47,11 @@ nbdist/
 
 ### JRebel ###
 rebel.xml
+rebel-remote.xml
 
 application-my.yaml
 
 /yudao-ui-app/unpackage/
 **/.DS_Store
+
+**/META-INF/

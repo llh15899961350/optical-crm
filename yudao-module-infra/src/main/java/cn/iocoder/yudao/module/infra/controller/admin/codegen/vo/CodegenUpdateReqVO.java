@@ -1,16 +1,17 @@
 package cn.iocoder.yudao.module.infra.controller.admin.codegen.vo;
 
+import java.util.List;
 import cn.iocoder.yudao.module.infra.controller.admin.codegen.vo.column.CodegenColumnSaveReqVO;
 import cn.iocoder.yudao.module.infra.controller.admin.codegen.vo.table.CodegenTableSaveReqVO;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
-
-import java.util.List;
+import lombok.experimental.Accessors;
 
 @Schema(description = "管理后台 - 代码生成表和字段的修改 Request VO")
 @Data
+@Accessors(chain = true)
 public class CodegenUpdateReqVO {
 
     @Valid // 校验内嵌的字段

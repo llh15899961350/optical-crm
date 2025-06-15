@@ -1,12 +1,16 @@
 package cn.iocoder.yudao.module.infra.dal.dataobject.job;
 
-import cn.iocoder.yudao.framework.mybatis.core.dataobject.BaseDO;
-import cn.iocoder.yudao.framework.tenant.core.aop.TenantIgnore;
-import cn.iocoder.yudao.module.infra.enums.job.JobStatusEnum;
 import com.baomidou.mybatisplus.annotation.KeySequence;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
-import lombok.*;
+import cn.iocoder.yudao.framework.mybatis.core.dataobject.BaseDO;
+import cn.iocoder.yudao.module.infra.enums.job.JobStatusEnum;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 /**
  * 定时任务 DO
@@ -21,7 +25,6 @@ import lombok.*;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@TenantIgnore
 public class JobDO extends BaseDO {
 
     /**
@@ -54,20 +57,17 @@ public class JobDO extends BaseDO {
 
     // ========== 重试相关字段 ==========
     /**
-     * 重试次数
-     * 如果不重试，则设置为 0
+     * 重试次数 如果不重试，则设置为 0
      */
     private Integer retryCount;
     /**
-     * 重试间隔，单位：毫秒
-     * 如果没有间隔，则设置为 0
+     * 重试间隔，单位：毫秒 如果没有间隔，则设置为 0
      */
     private Integer retryInterval;
 
     // ========== 监控相关字段 ==========
     /**
-     * 监控超时时间，单位：毫秒
-     * 为空时，表示不监控
+     * 监控超时时间，单位：毫秒 为空时，表示不监控
      *
      * 注意，这里的超时的目的，不是进行任务的取消，而是告警任务的执行时间过长
      */

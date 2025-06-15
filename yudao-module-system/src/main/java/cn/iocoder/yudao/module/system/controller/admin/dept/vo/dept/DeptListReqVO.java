@@ -2,9 +2,11 @@ package cn.iocoder.yudao.module.system.controller.admin.dept.vo.dept;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
+import lombok.experimental.Accessors;
 
 @Schema(description = "管理后台 - 部门列表 Request VO")
 @Data
+@Accessors(chain = true)
 public class DeptListReqVO {
 
     @Schema(description = "部门名称，模糊匹配", example = "芋道")

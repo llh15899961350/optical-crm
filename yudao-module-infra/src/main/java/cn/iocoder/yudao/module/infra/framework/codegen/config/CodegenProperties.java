@@ -1,18 +1,19 @@
 package cn.iocoder.yudao.module.infra.framework.codegen.config;
 
-import cn.iocoder.yudao.module.infra.enums.codegen.CodegenFrontTypeEnum;
-import cn.iocoder.yudao.module.infra.enums.codegen.CodegenVOTypeEnum;
-import lombok.Data;
+import java.util.Collection;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.validation.annotation.Validated;
-
+import cn.iocoder.yudao.module.infra.enums.codegen.CodegenFrontTypeEnum;
+import cn.iocoder.yudao.module.infra.enums.codegen.CodegenVOTypeEnum;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
-import java.util.Collection;
+import lombok.Data;
+import lombok.experimental.Accessors;
 
 @ConfigurationProperties(prefix = "yudao.codegen")
 @Validated
 @Data
+@Accessors(chain = true)
 public class CodegenProperties {
 
     /**

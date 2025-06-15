@@ -1,10 +1,10 @@
 package cn.iocoder.yudao.module.system.mq.message.sms;
 
-import cn.iocoder.yudao.framework.common.core.KeyValue;
-import lombok.Data;
-
-import jakarta.validation.constraints.NotNull;
 import java.util.List;
+import cn.iocoder.yudao.framework.common.core.KeyValue;
+import jakarta.validation.constraints.NotNull;
+import lombok.Data;
+import lombok.experimental.Accessors;
 
 /**
  * 短信发送消息
@@ -12,6 +12,7 @@ import java.util.List;
  * @author 芋道源码
  */
 @Data
+@Accessors(chain = true)
 public class SmsSendMessage {
 
     /**

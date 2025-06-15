@@ -1,14 +1,14 @@
 package cn.iocoder.yudao.framework.security.core;
 
-import cn.hutool.core.map.MapUtil;
-import cn.iocoder.yudao.framework.common.enums.UserTypeEnum;
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import lombok.Data;
-
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import cn.hutool.core.map.MapUtil;
+import cn.iocoder.yudao.framework.common.enums.UserTypeEnum;
+import lombok.Data;
+import lombok.experimental.Accessors;
 
 /**
  * 登录用户信息
@@ -16,6 +16,7 @@ import java.util.Map;
  * @author 芋道源码
  */
 @Data
+@Accessors(chain = true)
 public class LoginUser {
 
     public static final String INFO_KEY_NICKNAME = "nickname";

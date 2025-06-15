@@ -1,6 +1,7 @@
 package cn.iocoder.yudao.module.infra.websocket.message;
 
 import lombok.Data;
+import lombok.experimental.Accessors;
 
 /**
  * 示例：server -> client 同步消息
@@ -8,6 +9,7 @@ import lombok.Data;
  * @author 芋道源码
  */
 @Data
+@Accessors(chain = true)
 public class DemoReceiveMessage {
 
     /**

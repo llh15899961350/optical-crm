@@ -3,10 +3,10 @@ package cn.iocoder.yudao.module.system.api.sms.dto.code;
 import cn.iocoder.yudao.framework.common.validation.InEnum;
 import cn.iocoder.yudao.framework.common.validation.Mobile;
 import cn.iocoder.yudao.module.system.enums.sms.SmsSceneEnum;
-import lombok.Data;
-
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
+import lombok.Data;
+import lombok.experimental.Accessors;
 
 /**
  * 短信验证码的发送 Request DTO
@@ -14,6 +14,7 @@ import jakarta.validation.constraints.NotNull;
  * @author 芋道源码
  */
 @Data
+@Accessors(chain = true)
 public class SmsCodeSendReqDTO {
 
     /**

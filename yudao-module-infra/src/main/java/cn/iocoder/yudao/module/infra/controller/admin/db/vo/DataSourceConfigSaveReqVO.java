@@ -3,9 +3,11 @@ package cn.iocoder.yudao.module.infra.controller.admin.db.vo;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
+import lombok.experimental.Accessors;
 
 @Schema(description = "管理后台 - 数据源配置创建/修改 Request VO")
 @Data
+@Accessors(chain = true)
 public class DataSourceConfigSaveReqVO {
 
     @Schema(description = "主键编号", example = "1024")
@@ -15,7 +17,8 @@ public class DataSourceConfigSaveReqVO {
     @NotNull(message = "数据源名称不能为空")
     private String name;
 
-    @Schema(description = "数据源连接", requiredMode = Schema.RequiredMode.REQUIRED, example = "jdbc:mysql://127.0.0.1:3306/ruoyi-vue-pro")
+    @Schema(description = "数据源连接", requiredMode = Schema.RequiredMode.REQUIRED,
+            example = "jdbc:mysql://127.0.0.1:3306/ruoyi-vue-pro")
     @NotNull(message = "数据源连接不能为空")
     private String url;
 

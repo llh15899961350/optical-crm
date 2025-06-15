@@ -1,9 +1,9 @@
 package cn.iocoder.yudao.framework.websocket.core.message;
 
+import java.io.Serializable;
 import cn.iocoder.yudao.framework.websocket.core.listener.WebSocketMessageListener;
 import lombok.Data;
-
-import java.io.Serializable;
+import lombok.experimental.Accessors;
 
 /**
  * JSON 格式的 WebSocket 消息帧
@@ -11,6 +11,7 @@ import java.io.Serializable;
  * @author 芋道源码
  */
 @Data
+@Accessors(chain = true)
 public class JsonWebSocketMessage implements Serializable {
 
     /**
