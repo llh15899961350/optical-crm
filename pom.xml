@@ -25,7 +25,6 @@
 <!--        <module>yudao-module-erp</module>-->
 <!--        <module>yudao-module-ai</module>-->
 <!--        <module>yudao-module-iot</module>-->
-    	<module>yudao-module-lottery</module>
     	<module>yudao-module-optical-crm</module>
     </modules>
 
