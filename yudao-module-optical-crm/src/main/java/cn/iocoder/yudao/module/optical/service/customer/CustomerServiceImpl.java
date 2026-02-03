@@ -11,6 +11,7 @@ import static cn.iocoder.yudao.module.optical.enums.LogRecordConstants.OPTICAL_C
 import static cn.iocoder.yudao.module.optical.enums.LogRecordConstants.OPTICAL_CUSTOMER_TYPE;
 import static cn.iocoder.yudao.module.optical.enums.LogRecordConstants.OPTICAL_CUSTOMER_UPDATE_SUB_TYPE;
 import static cn.iocoder.yudao.module.optical.enums.LogRecordConstants.OPTICAL_CUSTOMER_UPDATE_SUCCESS;
+import java.math.BigDecimal;
 import java.util.List;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
@@ -21,6 +22,7 @@ import com.mzt.logapi.context.LogRecordContext;
 import com.mzt.logapi.service.impl.DiffParseFunction;
 import com.mzt.logapi.starter.annotation.LogRecord;
 import cn.hutool.core.collection.CollUtil;
+import cn.iocoder.yudao.framework.common.enums.CommonStatusEnum;
 import cn.iocoder.yudao.framework.common.pojo.PageResult;
 import cn.iocoder.yudao.framework.common.util.object.BeanUtils;
 import cn.iocoder.yudao.framework.datapermission.core.util.DataPermissionUtils;
@@ -39,6 +41,11 @@ import jakarta.annotation.Resource;
 @Validated
 public class CustomerServiceImpl implements CustomerService {
 
+    /**
+     * 默认客户初始积分
+     */
+    private static final BigDecimal INITI_POINTS = new BigDecimal("0");
+
     @Resource
     private CustomerMapper customerMapper;
 
@@ -51,6 +58,10 @@ public class CustomerServiceImpl implements CustomerService {
         CustomerDO customer = BeanUtils.toBean(createReqVO, CustomerDO.class);
         // 1.2 校验正确性
         validateCustomerForCreateOrUpdate(null, createReqVO.getMobile());
+        // 默认Status为开启
+        customer.setStatus(CommonStatusEnum.ENABLE.getStatus());
+        // 默认积分为0
+        customer.setPoints(INITI_POINTS);
         customerMapper.insert(customer);
 
         // 3. 记录操作日志上下文
@@ -64,15 +75,46 @@ public class CustomerServiceImpl implements CustomerService {
     @LogRecord(type = OPTICAL_CUSTOMER_TYPE, subType = OPTICAL_CUSTOMER_UPDATE_SUB_TYPE,
             bizNo = "{{#updateReqVO.id}}", success = OPTICAL_CUSTOMER_UPDATE_SUCCESS)
     public void updateCustomer(CustomerSaveReqVO updateReqVO) {
-        CustomerDO oldCustomer = validateCustomerForCreateOrUpdate(updateReqVO.getId(),
-                OPTICAL_CUSTOMER_UPDATE_SUCCESS); // 更新
+        CustomerDO oldCustomer =
+                validateCustomerForCreateOrUpdate(updateReqVO.getId(), updateReqVO.getMobile()); // 更新
         CustomerDO updateObj = BeanUtils.toBean(updateReqVO, CustomerDO.class);
+        // Status为old status
+        updateObj.setStatus(oldCustomer.getStatus());
+        // points为old points
+        updateObj.setPoints(oldCustomer.getPoints());
         customerMapper.updateById(updateObj);
 
         // 3. 记录操作日志上下文
         LogRecordContext.putVariable(DiffParseFunction.OLD_OBJECT,
                 BeanUtils.toBean(oldCustomer, CustomerSaveReqVO.class));
         LogRecordContext.putVariable(OPTICAL_CUSTOMER_KEY_NAME, oldCustomer);
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void updateCustomerStatus(Long customerId, Integer status) {
+        // 校验顾客存在
+        validateCustomerExists(customerId);
+
+        // 更新状态
+        CustomerDO updateObj = new CustomerDO();
+        updateObj.setId(customerId);
+        updateObj.setStatus(status);
+        customerMapper.updateById(updateObj);
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void updateCustomerPoints(Long customerId, BigDecimal points) {
+        // 校验顾客存在
+        validateCustomerExists(customerId);
+
+        // 更新状态
+        CustomerDO updateObj = new CustomerDO();
+        updateObj.setId(customerId);
+        updateObj.setPoints(points);
+        customerMapper.updateById(updateObj);
+
     }
 
     @Override
@@ -106,6 +148,11 @@ public class CustomerServiceImpl implements CustomerService {
     public PageResult<CustomerDO> getCustomerPage(CustomerPageReqVO pageReqVO) {
 
         return customerMapper.selectPage(pageReqVO);
+    }
+
+    @Override
+    public List<CustomerDO> getCustomerListByStatus(Integer status) {
+        return customerMapper.selectListByStatus(status);
     }
 
     private void validateCustomerExists(List<Long> ids) {
@@ -153,10 +200,10 @@ public class CustomerServiceImpl implements CustomerService {
         }
         // 如果 id 为空，说明不用比较是否为相同 id 的用户
         if (id == null) {
-            throw exception(CUSTOMER_MOBILE_EXISTS);
+            throw exception(CUSTOMER_MOBILE_EXISTS, mobile);
         }
         if (!customer.getId().equals(id)) {
-            throw exception(CUSTOMER_MOBILE_EXISTS);
+            throw exception(CUSTOMER_MOBILE_EXISTS, mobile);
         }
     }
 

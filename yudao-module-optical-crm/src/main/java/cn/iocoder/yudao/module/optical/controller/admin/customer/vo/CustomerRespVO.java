@@ -4,6 +4,9 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.alibaba.excel.annotation.ExcelProperty;
+import cn.iocoder.yudao.framework.excel.core.annotations.DictFormat;
+import cn.iocoder.yudao.framework.excel.core.convert.DictConvert;
+import cn.iocoder.yudao.module.system.enums.DictTypeConstants;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
@@ -34,7 +37,7 @@ public class CustomerRespVO {
 
     @Schema(description = "省市区")
     @ExcelProperty("省市区")
-    private Integer area;
+    private Integer areaId;
 
     @Schema(description = "联系地址")
     @ExcelProperty("联系地址")
@@ -43,6 +46,12 @@ public class CustomerRespVO {
     @Schema(description = "当前积分")
     @ExcelProperty("当前积分")
     private BigDecimal points;
+
+    @Schema(description = "状态，参见 CommonStatusEnum 枚举类", requiredMode = Schema.RequiredMode.REQUIRED,
+            example = "1")
+    @ExcelProperty(value = "顾客状态", converter = DictConvert.class)
+    @DictFormat(DictTypeConstants.COMMON_STATUS)
+    private Integer status;
 
     @Schema(description = "创建时间", requiredMode = Schema.RequiredMode.REQUIRED)
     @ExcelProperty("创建时间")

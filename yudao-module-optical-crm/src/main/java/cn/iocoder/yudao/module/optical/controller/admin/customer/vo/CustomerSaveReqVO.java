@@ -49,10 +49,10 @@ public class CustomerSaveReqVO {
     @DiffLogField(name = "当前积分")
     private BigDecimal points;
 
-    @Schema(description = "省市区ID")
-    @NotNull(message = "省市区ID不能为空")
-    @DiffLogField(name = "省市区ID", function = AreaParseFunction.NAME)
-    private Integer area;
+    @Schema(description = "省市区", example = "10086")
+    @NotNull(message = "省市区不能为空")
+    @DiffLogField(name = "省市区", function = AreaParseFunction.NAME)
+    private Integer areaId;
 
     @Schema(description = "联系地址")
     @NotBlank(message = "联系地址不能为空")

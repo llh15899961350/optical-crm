@@ -18,20 +18,20 @@ public class CustomerPageReqVO extends PageParam {
     @Schema(description = "用户性别")
     private Integer sex;
 
-    @Schema(description = "年龄")
-    private Integer age;
-
     @Schema(description = "手机号码")
     private String mobile;
 
-    @Schema(description = "省市区ID")
-    private Integer area;
+    @Schema(description = "省市区")
+    private Integer areaId;
 
     @Schema(description = "联系地址")
     private String address;
 
     @Schema(description = "当前积分")
     private BigDecimal points;
+
+    @Schema(description = "展示状态，参见 CommonStatusEnum 枚举类", example = "1")
+    private Integer status;
 
     @Schema(description = "创建时间")
     @DateTimeFormat(pattern = FORMAT_YEAR_MONTH_DAY_HOUR_MINUTE_SECOND)

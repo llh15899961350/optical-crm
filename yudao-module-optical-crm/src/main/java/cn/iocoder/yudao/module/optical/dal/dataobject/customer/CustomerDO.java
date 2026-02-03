@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import com.baomidou.mybatisplus.annotation.KeySequence;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import cn.iocoder.yudao.framework.common.enums.CommonStatusEnum;
 import cn.iocoder.yudao.framework.mybatis.core.dataobject.BaseDO;
 import cn.iocoder.yudao.module.system.enums.common.SexEnum;
 import lombok.AllArgsConstructor;
@@ -63,11 +64,18 @@ public class CustomerDO extends BaseDO {
     /**
      * 省市区ID
      */
-    private Integer area;
+    private Integer areaId;
 
     /**
      * 联系地址
      */
     private String address;
+
+    /**
+     * 顾客状态
+     *
+     * 枚举 {@link CommonStatusEnum}
+     */
+    private Integer status;
 
 }

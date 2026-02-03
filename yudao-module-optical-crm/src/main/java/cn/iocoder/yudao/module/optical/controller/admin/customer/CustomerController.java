@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import cn.iocoder.yudao.framework.apilog.core.annotation.ApiAccessLog;
+import cn.iocoder.yudao.framework.common.enums.CommonStatusEnum;
 import cn.iocoder.yudao.framework.common.pojo.CommonResult;
 import cn.iocoder.yudao.framework.common.pojo.PageParam;
 import cn.iocoder.yudao.framework.common.pojo.PageResult;
@@ -23,6 +24,8 @@ import cn.iocoder.yudao.framework.excel.core.util.ExcelUtils;
 import cn.iocoder.yudao.module.optical.controller.admin.customer.vo.CustomerPageReqVO;
 import cn.iocoder.yudao.module.optical.controller.admin.customer.vo.CustomerRespVO;
 import cn.iocoder.yudao.module.optical.controller.admin.customer.vo.CustomerSaveReqVO;
+import cn.iocoder.yudao.module.optical.controller.admin.customer.vo.CustomerSimpleRespVO;
+import cn.iocoder.yudao.module.optical.controller.admin.customer.vo.CustomerUpdateStatusReqVO;
 import cn.iocoder.yudao.module.optical.dal.dataobject.customer.CustomerDO;
 import cn.iocoder.yudao.module.optical.service.customer.CustomerService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -53,6 +56,15 @@ public class CustomerController {
     @PreAuthorize("@ss.hasPermission('optical:customer:update')")
     public CommonResult<Boolean> updateCustomer(@Valid @RequestBody CustomerSaveReqVO updateReqVO) {
         customerService.updateCustomer(updateReqVO);
+        return success(true);
+    }
+
+    @PutMapping("/update-status")
+    @Operation(summary = "修改顾客状态")
+    @PreAuthorize("@ss.hasPermission('optical:customer:update')")
+    public CommonResult<Boolean> updateCustomerStatus(
+            @Valid @RequestBody CustomerUpdateStatusReqVO reqVO) {
+        customerService.updateCustomerStatus(reqVO.getId(), reqVO.getStatus());
         return success(true);
     }
 
@@ -91,6 +103,15 @@ public class CustomerController {
         PageResult<CustomerDO> pageResult = customerService.getCustomerPage(pageReqVO);
 
         return success(BeanUtils.toBean(pageResult, CustomerRespVO.class));
+    }
+
+    @GetMapping({"/list-all-simple", "/simple-list"})
+    @Operation(summary = "获取顾客精简信息列表", description = "只包含被开启的顾客，主要用于前端的下拉选项")
+    public CommonResult<List<CustomerSimpleRespVO>> getSimpleCustomerList() {
+        List<CustomerDO> list = customerService
+                .getCustomerListByStatus(CommonStatusEnum.ENABLE.getStatus());
+
+        return success(BeanUtils.toBean(list, CustomerSimpleRespVO.class));
     }
 
     @GetMapping("/export-excel")

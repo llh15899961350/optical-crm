@@ -18,4 +18,15 @@ public interface LogRecordConstants {
     String OPTICAL_CUSTOMER_DELETE_SUB_TYPE = "删除顾客";
     String OPTICAL_CUSTOMER_DELETE_SUCCESS = "删除了顾客【{{#customer.name}}】";
 
+    // ======================= OPTICAL_CRM 配镜信息 =======================
+
+    String OPTICAL_FITTING_KEY_NAME = "fitting";
+    String OPTICAL_FITTING_TYPE = "OPTICAL-CRM 配镜信息";
+    String OPTICAL_FITTING_CREATE_SUB_TYPE = "创建配镜信息";
+    String OPTICAL_FITTING_CREATE_SUCCESS = "创建了配镜信息【{{#customer.name}}】,其价格为【{{#fitting.price}}】元";
+    String OPTICAL_FITTING_UPDATE_SUB_TYPE = "更新配镜信息";
+    String OPTICAL_FITTING_UPDATE_SUCCESS = "更新了配镜信息【{{#id}}】: {_DIFF{#updateReqVO}}";
+    String OPTICAL_FITTING_DELETE_SUB_TYPE = "删除配镜信息";
+    String OPTICAL_FITTING_DELETE_SUCCESS = "删除了配镜信息【{{#id}}】";
+
 }
